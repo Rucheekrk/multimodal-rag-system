@@ -1,0 +1,102 @@
+MULTIMODAL RAG SYSTEM - QUICK START GUIDE
+==========================================
+
+STEP 1: SETUP
+-------------
+1. Extract the multimodal-rag-system folder to your desired location
+2. Open terminal/command prompt in that folder
+
+STEP 2: INSTALL DEPENDENCIES
+-----------------------------
+# Create virtual environment (recommended)
+python -m venv venv
+
+# Activate virtual environment
+# On Windows:
+venv\Scripts\activate
+# On Mac/Linux:
+source venv/bin/activate
+
+# Install Python packages
+pip install -r requirements.txt
+
+STEP 3: INSTALL OLLAMA & LLAVA
+-------------------------------
+# Install Ollama (for local LLM)
+# Visit: https://ollama.com/download
+# Or on Mac/Linux:
+curl -fsSL https://ollama.com/install.sh | sh
+
+# Pull LLaVA model
+ollama pull llava
+
+# Verify installation
+ollama list
+# You should see 'llava' in the list
+
+STEP 4: RUN THE APPLICATION
+----------------------------
+streamlit run app.py
+
+# This will open a browser window with the application
+
+STEP 5: FIRST-TIME USAGE
+-------------------------
+TAB 1 - MANAGE KNOWLEDGE BASES:
+1. Select "Create New KB"
+2. Enter a name (e.g., "My_Technical_Reports")
+3. Upload your PDF files
+4. Click "Process PDFs"
+5. Wait for processing to complete
+
+TAB 2 - ASK QUESTIONS:
+1. Select your knowledge base from dropdown
+2. Type your question
+3. Adjust top-k results if needed (default: 5)
+4. Click "Get Answer"
+5. View answer and sources
+
+TAB 3 - INSPECT KNOWLEDGE BASE:
+1. Select a knowledge base
+2. View statistics
+3. Browse sample chunks and images
+
+TROUBLESHOOTING
+---------------
+Problem: "Ollama not found"
+Solution: Make sure Ollama is running:
+  ollama serve
+
+Problem: "CUDA out of memory"
+Solution: Edit config.py and reduce batch sizes, or use CPU
+
+Problem: Slow processing
+Solution: Reduce number of PDFs uploaded at once (< 10 recommended)
+
+Problem: Import errors
+Solution: Make sure all dependencies are installed:
+  pip install -r requirements.txt
+
+SYSTEM REQUIREMENTS
+-------------------
+- Python 3.8 or higher
+- 8GB RAM minimum (16GB recommended)
+- GPU optional (speeds up embedding generation)
+- Ollama installed and running
+
+TIPS
+----
+- Start with small PDFs to test the system
+- Create separate KBs for different topics
+- Use descriptive names for knowledge bases
+- Check Tab 3 to verify data was extracted correctly
+- Export statistics (Tab 1) to track KB growth
+
+NEXT STEPS
+----------
+1. Customize settings in config.py
+2. Add more PDFs to existing KBs (incremental addition)
+3. Experiment with different top-k values
+4. Try multimodal queries (asking about images)
+
+For detailed documentation, see README.md
